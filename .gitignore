@@ -1,0 +1,12 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Secrets (never commit)
+*.env
+**/credentials*
+**/*token*
+**/*secret*
+
+# Logs
+*.log
