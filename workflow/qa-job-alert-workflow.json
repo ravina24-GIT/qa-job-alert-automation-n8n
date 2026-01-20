@@ -24,7 +24,7 @@
             {
               "id": "cff16f6c-f883-4a41-93f3-c7897ff898f0",
               "name": "=keyword",
-              "value": "={{$json.keyword || \"QA Engineer\"}}",
+              "value": "={{$json.keyword || \"QA\"}}",
               "type": "string"
             },
             {
@@ -65,7 +65,7 @@
             },
             {
               "name": "limit",
-              "value": "20"
+              "value": "50"
             }
           ]
         },
@@ -111,25 +111,28 @@
     },
     {
       "parameters": {
-        "sendTo": "ravinahs6@gmail.com",
+        "fromEmail": "ravinahs6@gmail.com",
+        "toEmail": "ravinahs6@gmail.com",
         "subject": "QA jobs posted in the last 24 hours",
-        "message": "Hi Ravina,  Attached is the Excel file containing QA job openings posted recently.  Regards, n8n Automation",
-        "options": {}
+        "html": "Hi Ravina,\n\nAttached is the Excel file containing QA job openings posted in the last 24 hours.\n",
+        "options": {
+          "attachments": "data"
+        }
       },
-      "type": "n8n-nodes-base.gmail",
-      "typeVersion": 2.2,
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
       "position": [
         224,
         -128
       ],
-      "id": "01c503f2-8922-49cc-92d1-a8417e79ba4b",
-      "name": "Send a message",
-      "webhookId": "59e6edde-a444-4f00-8a42-9109e1dde227",
+      "id": "2ced42d3-63e1-4934-8104-ce794a97f416",
+      "name": "Send email",
+      "webhookId": "64058c3b-fed0-4066-8e91-8aa140ca0fb5",
       "alwaysOutputData": true,
       "credentials": {
-        "gmailOAuth2": {
-          "id": "jXnrlxd018RssjRk",
-          "name": "Gmail account"
+        "smtp": {
+          "id": "LXLw8ygbSvwiRWEu",
+          "name": "SMTP account"
         }
       }
     }
@@ -184,7 +187,7 @@
       "main": [
         [
           {
-            "node": "Send a message",
+            "node": "Send email",
             "type": "main",
             "index": 0
           }
@@ -192,12 +195,14 @@
       ]
     }
   },
-  "active": false,
+  "active": true,
   "settings": {
     "executionOrder": "v1",
-    "availableInMCP": false
+    "availableInMCP": false,
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner"
   },
-  "versionId": "30691161-3f10-4576-8b9f-908f7ebf2a0b",
+  "versionId": "f3fdb13b-b672-4364-bd7c-58b497fca1a5",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "7c71df7e1d1f0f05e81727bcf35e89236777ca28cce0c0f5fb6bbf5ad178bb26"
